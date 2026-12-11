@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>用户编辑</title>
+    <th:block th:replace="~{fragments/common :: baseCss}"/>
+</head>
+
+<body>
+<form method="post"
+      th:action="${isEdit} ? @{/sysadmin/user/update} : @{/sysadmin/user/save}">
+
+    <div class="textbox-title">
+        <img th:src="@{/staticfile/skin/default/images/icon/currency_yen.png}"/>
+        <span th:text="${isEdit} ? '修改用户' : '新增用户'">用户编辑</span>
+    </div>
+
+    <table width="98%" border="0" cellpadding="4" cellspacing="1" bgcolor="#cccccc" style="margin-top:10px;">
+        <tr bgcolor="#ffffff">
+            <td width="120" align="right">编号：</td>
+            <td><input type="text" name="userId" th:value="${user.userId}" th:readonly="${isEdit}"/></td>
+        </tr>
+        <tr bgcolor="#ffffff">
+            <td align="right">用户名：</td>
+            <td><input type="text" name="userName" th:value="${user.userName}"/></td>
+        </tr>
+        <tr bgcolor="#ffffff">
+            <td align="right">密码：</td>
+            <td>
+                <input type="password" name="password" value=""/>
+                <span th:if="${isEdit}" style="color:gray;">（留空表示不修改）</span>
+            </td>
+        </tr>
+        <tr bgcolor="#ffffff">
+            <td align="right">部门：</td>
+            <td>
+                <select name="deptId">
+                    <option value="" th:selected="${user.deptId == null}">无</option>
+                    <option th:each="d : ${deptList}"
+                            th:value="${d.deptId}"
+                            th:text="${d.deptName}"
+                            th:selected="${user.deptId != null and user.deptId == d.deptId}"></option>
+                </select>
+            </td>
+        </tr>
+        <tr bgcolor="#ffffff">
+            <td align="right">状态：</td>
+            <td>
+                <select name="state">
+                    <option value="1" th:selected="${user.state == null or user.state == 1}">启用</option>
+                    <option value="0" th:selected="${user.state != null and user.state == 0}">停用</option>
+                </select>
+            </td>
+        </tr>
+        <tr bgcolor="#ffffff">
+            <td colspan="2" align="center">
+                <input type="submit" value="保存"/>
+                <input type="button" value="返回" onclick="history.back();"/>
+            </td>
+        </tr>
+    </table>
+
+</form>
+</body>
+</html>

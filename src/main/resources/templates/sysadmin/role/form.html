@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>角色编辑</title>
+    <th:block th:replace="~{fragments/common :: baseCss}"/>
+</head>
+
+<body>
+<form method="post"
+      th:action="${isEdit} ? @{/sysadmin/role/update} : @{/sysadmin/role/save}">
+
+    <div class="textbox-title">
+        <img th:src="@{/staticfile/skin/default/images/icon/currency_yen.png}"/>
+        <span th:text="${isEdit} ? '修改角色' : '新增角色'">角色编辑</span>
+    </div>
+
+    <table width="98%" border="0" cellpadding="4" cellspacing="1" bgcolor="#cccccc" style="margin-top:10px;">
+        <tr bgcolor="#ffffff">
+            <td width="120" align="right">编号：</td>
+            <td><input type="text" name="roleId" th:value="${role.roleId}" th:readonly="${isEdit}"/></td>
+        </tr>
+        <tr bgcolor="#ffffff">
+            <td align="right">名称：</td>
+            <td><input type="text" name="roleName" th:value="${role.roleName}"/></td>
+        </tr>
+        <tr bgcolor="#ffffff">
+            <td align="right">备注：</td>
+            <td><input type="text" name="remark" th:value="${role.remark}"/></td>
+        </tr>
+        <tr bgcolor="#ffffff">
+            <td align="right">状态：</td>
+            <td>
+                <select name="state">
+                    <option value="1" th:selected="${role.state == null or role.state == 1}">启用</option>
+                    <option value="0" th:selected="${role.state != null and role.state == 0}">停用</option>
+                </select>
+            </td>
+        </tr>
+        <tr bgcolor="#ffffff">
+            <td colspan="2" align="center">
+                <input type="submit" value="保存"/>
+                <input type="button" value="返回" onclick="history.back();"/>
+            </td>
+        </tr>
+    </table>
+
+</form>
+</body>
+</html>

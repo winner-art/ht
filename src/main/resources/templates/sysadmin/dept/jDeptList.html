@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>部门列表</title>
+    <th:block th:replace="~{fragments/common :: baseListCss}"/>
+</head>
+
+<body>
+<form name="icform" method="post">
+
+    <div id="menubar">
+        <div id="middleMenubar">
+            <div id="innerMenubar">
+                <div id="navMenubar">
+                    <ul>
+                        <li id="new"><a href="#" onclick="formSubmit('tocreate','_self');this.blur();">新增</a></li>
+                        <li id="update"><a href="#" onclick="formSubmit('toupdate','_self');this.blur();">修改</a></li>
+                        <li id="delete"><a href="#" onclick="formSubmit('delete','_self');this.blur();">删除</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="textbox-title">
+        <img th:src="@{/staticfile/skin/default/images/icon/currency_yen.png}"/>
+        部门列表
+    </div>
+
+    <div>
+        <div class="eXtremeTable">
+            <table id="ec_table" class="tableRegion" width="98%">
+                <thead>
+                <tr>
+                    <td class="tableHeader"><input type="checkbox" name="selid" onclick="checkAll('deptId',this)"></td>
+                    <td class="tableHeader">序号</td>
+                    <td class="tableHeader">编号</td>
+                    <td class="tableHeader">上级</td>
+                    <td class="tableHeader">名称</td>
+                    <td class="tableHeader">状态</td>
+                </tr>
+                </thead>
+                <tbody class="tableBody">
+
+                <tr th:each="d,status : ${deptList}" class="odd"
+                    onmouseover="this.className='highlight'" onmouseout="this.className='odd'">
+                    <td><input type="checkbox" name="deptId" th:value="${d.deptId}"/></td>
+                    <td th:text="${status.index + 1}">1</td>
+                    <td th:text="${d.deptId}"></td>
+                    <td th:text="${d.parentName}"></td>
+                    <td th:text="${d.deptName}"></td>
+                    <td>
+                        <a th:if="${d.state == 1}" th:href="@{/sysadmin/dept/stop(deptId=${d.deptId})}"><font color="green">启用</font></a>
+                        <a th:if="${d.state == 0}" th:href="@{/sysadmin/dept/start(deptId=${d.deptId})}"><font color="red">停用</font></a>
+                    </td>
+                </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</form>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+</head>
+<body>
+
+<!-- 公共样式与脚本，替代原 base.jsp / baselist.jsp -->
+<th:block th:fragment="baseCss">
+    <link rel="stylesheet" th:href="@{/staticfile/skin/default/css/default.css}" media="all"/>
+    <link rel="stylesheet" th:href="@{/staticfile/skin/default/css/button.css}" media="all"/>
+    <link rel="stylesheet" th:href="@{/staticfile/skin/default/css/table.css}" media="all"/>
+    <script th:src="@{/staticfile/js/common.js}"></script>
+</th:block>
+
+<th:block th:fragment="baseListCss">
+    <th:block th:replace="~{fragments/common :: baseCss}"/>
+    <link rel="stylesheet" th:href="@{/staticfile/css/extreme/extremecomponents.css}"/>
+    <link rel="stylesheet" th:href="@{/staticfile/css/extreme/extremesite.css}"/>
+</th:block>
+
+</body>
+</html>

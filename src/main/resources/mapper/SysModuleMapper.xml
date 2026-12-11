@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.tarena.ht.mapper.SysModuleMapper">
+
+    <select id="findAll" resultType="cn.tarena.ht.pojo.SysModule">
+        SELECT m.MODULE_ID, m.MODULE_NAME, m.PARENT_ID, p.MODULE_NAME AS PARENT_NAME, m.MODULE_URL, m.STATE
+        FROM SYS_MODULE m
+        LEFT JOIN SYS_MODULE p ON m.PARENT_ID = p.MODULE_ID
+        ORDER BY m.MODULE_ID
+    </select>
+
+    <select id="findById" resultType="cn.tarena.ht.pojo.SysModule">
+        SELECT m.MODULE_ID, m.MODULE_NAME, m.PARENT_ID, p.MODULE_NAME AS PARENT_NAME, m.MODULE_URL, m.STATE
+        FROM SYS_MODULE m
+        LEFT JOIN SYS_MODULE p ON m.PARENT_ID = p.MODULE_ID
+        WHERE m.MODULE_ID = #{moduleId}
+    </select>
+
+    <insert id="insert">
+        INSERT INTO SYS_MODULE (MODULE_ID, MODULE_NAME, PARENT_ID, MODULE_URL, STATE, CREATE_BY, CREATE_DEPT, CREATE_TIME)
+        VALUES (#{moduleId}, #{moduleName}, #{parentId}, #{moduleUrl}, #{state}, #{createBy}, #{createDept}, #{createTime})
+    </insert>
+
+    <update id="update">
+        UPDATE SYS_MODULE
+        SET MODULE_NAME = #{moduleName},
+            PARENT_ID = #{parentId},
+            MODULE_URL = #{moduleUrl},
+            STATE = #{state},
+            UPDATE_BY = #{updateBy},
+            UPDATE_TIME = #{updateTime}
+        WHERE MODULE_ID = #{moduleId}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM SYS_MODULE WHERE MODULE_ID = #{moduleId}
+    </delete>
+
+    <update id="updateState">
+        UPDATE SYS_MODULE SET STATE = #{state} WHERE MODULE_ID = #{moduleId}
+    </update>
+
+</mapper>

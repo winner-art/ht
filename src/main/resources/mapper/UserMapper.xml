@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.tarena.ht.mapper.UserMapper">
+
+    <select id="findByUserName" resultType="cn.tarena.ht.pojo.User">
+        SELECT USER_ID, USER_NAME, PASSWORD, DEPT_ID, STATE
+        FROM SYS_USER
+        WHERE USER_NAME = #{userName}
+    </select>
+
+    <select id="findAll" resultType="cn.tarena.ht.pojo.User">
+        SELECT u.USER_ID, u.USER_NAME, u.DEPT_ID, u.STATE, d.DEPT_NAME
+        FROM SYS_USER u
+        LEFT JOIN SYS_DEPT d ON u.DEPT_ID = d.DEPT_ID
+        ORDER BY u.USER_ID
+    </select>
+
+    <select id="findById" resultType="cn.tarena.ht.pojo.User">
+        SELECT u.USER_ID, u.USER_NAME, u.DEPT_ID, u.STATE, d.DEPT_NAME
+        FROM SYS_USER u
+        LEFT JOIN SYS_DEPT d ON u.DEPT_ID = d.DEPT_ID
+        WHERE u.USER_ID = #{userId}
+    </select>
+
+    <insert id="insert">
+        INSERT INTO SYS_USER (USER_ID, USER_NAME, PASSWORD, DEPT_ID, STATE, CREATE_BY, CREATE_DEPT, CREATE_TIME)
+        VALUES (#{userId}, #{userName}, #{password}, #{deptId}, #{state}, #{createBy}, #{createDept}, #{createTime})
+    </insert>
+
+    <update id="update">
+        UPDATE SYS_USER
+        SET USER_NAME = #{userName},
+            PASSWORD = #{password},
+            DEPT_ID = #{deptId},
+            STATE = #{state},
+            UPDATE_BY = #{updateBy},
+            UPDATE_TIME = #{updateTime}
+        WHERE USER_ID = #{userId}
+    </update>
+
+    <update id="updateWithoutPassword">
+        UPDATE SYS_USER
+        SET USER_NAME = #{userName},
+            DEPT_ID = #{deptId},
+            STATE = #{state},
+            UPDATE_BY = #{updateBy},
+            UPDATE_TIME = #{updateTime}
+        WHERE USER_ID = #{userId}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM SYS_USER WHERE USER_ID = #{userId}
+    </delete>
+
+    <update id="updateState">
+        UPDATE SYS_USER SET STATE = #{state} WHERE USER_ID = #{userId}
+    </update>
+
+</mapper>

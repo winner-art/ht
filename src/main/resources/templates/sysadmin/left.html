@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title></title>
+    <th:block th:replace="~{fragments/common :: baseListCss}"/>
+    <link rel="stylesheet" th:href="@{/staticfile/skin/default/css/left.css}" media="all"/>
+</head>
+
+<body id="left_frame">
+<div class="PositionFrame_black" id="PositionFrame"></div>
+
+<!-- begin1  -->
+<div id="sidebar" class="sidebar">
+    <div class="sidebar_t">
+        <div class="sidebar_t_l"></div>
+        <div class="sidebar_t_c"></div>
+        <div class="sidebar_t_r"></div>
+    </div>
+    <div class="panel">
+        <div class="panel_icon"><img th:src="@{/staticfile/skin/default/images/icon/user1_lock.png}"/></div>
+        <div class="panel-header">
+            <div class="panel-title">权限管理</div>
+            <div class="panel-content">
+                <ul>
+                    <li><a th:href="@{/sysadmin/dept/list}" onclick="linkHighlighted(this)" target="main" id="aa_1">部门管理</a></li>
+                    <li><a th:href="@{/sysadmin/user/list}" onclick="linkHighlighted(this)" target="main" id="aa_1">用户管理</a></li>
+                    <li><a th:href="@{/sysadmin/role/list}" onclick="linkHighlighted(this)" target="main" id="aa_1">角色管理</a></li>
+                    <li><a th:href="@{/sysadmin/module/list}" onclick="linkHighlighted(this)" target="main" id="aa_1">模块管理</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="sidebar_t">
+        <div class="sidebar_b_l"></div>
+        <div class="sidebar_t_c"></div>
+        <div class="sidebar_b_r"></div>
+    </div>
+</div>
+
+</body>
+</html>

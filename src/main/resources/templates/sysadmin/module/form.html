@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>模块编辑</title>
+    <th:block th:replace="~{fragments/common :: baseCss}"/>
+</head>
+
+<body>
+<form method="post"
+      th:action="${isEdit} ? @{/sysadmin/module/update} : @{/sysadmin/module/save}">
+
+    <div class="textbox-title">
+        <img th:src="@{/staticfile/skin/default/images/icon/currency_yen.png}"/>
+        <span th:text="${isEdit} ? '修改模块' : '新增模块'">模块编辑</span>
+    </div>
+
+    <table width="98%" border="0" cellpadding="4" cellspacing="1" bgcolor="#cccccc" style="margin-top:10px;">
+        <tr bgcolor="#ffffff">
+            <td width="120" align="right">编号：</td>
+            <td><input type="text" name="moduleId" th:value="${module.moduleId}" th:readonly="${isEdit}"/></td>
+        </tr>
+        <tr bgcolor="#ffffff">
+            <td align="right">名称：</td>
+            <td><input type="text" name="moduleName" th:value="${module.moduleName}"/></td>
+        </tr>
+        <tr bgcolor="#ffffff">
+            <td align="right">上级：</td>
+            <td>
+                <select name="parentId">
+                    <option value="" th:selected="${module.parentId == null}">无</option>
+                    <option th:each="m : ${moduleList}"
+                            th:value="${m.moduleId}"
+                            th:text="${m.moduleName}"
+                            th:selected="${module.parentId != null and module.parentId == m.moduleId}"></option>
+                </select>
+            </td>
+        </tr>
+        <tr bgcolor="#ffffff">
+            <td align="right">地址：</td>
+            <td><input type="text" name="moduleUrl" th:value="${module.moduleUrl}"/></td>
+        </tr>
+        <tr bgcolor="#ffffff">
+            <td align="right">状态：</td>
+            <td>
+                <select name="state">
+                    <option value="1" th:selected="${module.state == null or module.state == 1}">启用</option>
+                    <option value="0" th:selected="${module.state != null and module.state == 0}">停用</option>
+                </select>
+            </td>
+        </tr>
+        <tr bgcolor="#ffffff">
+            <td colspan="2" align="center">
+                <input type="submit" value="保存"/>
+                <input type="button" value="返回" onclick="history.back();"/>
+            </td>
+        </tr>
+    </table>
+
+</form>
+</body>
+</html>

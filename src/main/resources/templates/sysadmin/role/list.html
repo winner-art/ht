@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>角色列表</title>
+    <th:block th:replace="~{fragments/common :: baseListCss}"/>
+</head>
+
+<body>
+<form name="icform" method="post">
+
+    <div id="menubar">
+        <div id="middleMenubar">
+            <div id="innerMenubar">
+                <div id="navMenubar">
+                    <ul>
+                        <li id="new"><a href="#" onclick="formSubmit('tocreate','_self');this.blur();">新增</a></li>
+                        <li id="update"><a href="#" onclick="formSubmit('toupdate','_self');this.blur();">修改</a></li>
+                        <li id="delete"><a href="#" onclick="formSubmit('delete','_self');this.blur();">删除</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="textbox-title">
+        <img th:src="@{/staticfile/skin/default/images/icon/currency_yen.png}"/>
+        角色列表
+    </div>
+
+    <div>
+        <div class="eXtremeTable">
+            <table id="ec_table" class="tableRegion" width="98%">
+                <thead>
+                <tr>
+                    <td class="tableHeader"><input type="checkbox" name="selid" onclick="checkAll('roleId',this)"></td>
+                    <td class="tableHeader">序号</td>
+                    <td class="tableHeader">编号</td>
+                    <td class="tableHeader">名称</td>
+                    <td class="tableHeader">备注</td>
+                    <td class="tableHeader">状态</td>
+                </tr>
+                </thead>
+                <tbody class="tableBody">
+
+                <tr th:each="r,status : ${roleList}" class="odd"
+                    onmouseover="this.className='highlight'" onmouseout="this.className='odd'">
+                    <td><input type="checkbox" name="roleId" th:value="${r.roleId}"/></td>
+                    <td th:text="${status.index + 1}">1</td>
+                    <td th:text="${r.roleId}"></td>
+                    <td th:text="${r.roleName}"></td>
+                    <td th:text="${r.remark}"></td>
+                    <td>
+                        <a th:if="${r.state == 1}" th:href="@{/sysadmin/role/stop(roleId=${r.roleId})}"><font color="green">启用</font></a>
+                        <a th:if="${r.state == 0}" th:href="@{/sysadmin/role/start(roleId=${r.roleId})}"><font color="red">停用</font></a>
+                    </td>
+                </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</form>
+</body>
+</html>

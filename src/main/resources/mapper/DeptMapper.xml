@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.tarena.ht.mapper.DeptMapper">
+
+    <select id="findAll" resultType="cn.tarena.ht.pojo.Dept">
+        SELECT d.DEPT_ID, d.DEPT_NAME, d.PARENT_ID, p.DEPT_NAME AS PARENT_NAME, d.STATE
+        FROM SYS_DEPT d
+        LEFT JOIN SYS_DEPT p ON d.PARENT_ID = p.DEPT_ID
+        ORDER BY d.DEPT_ID
+    </select>
+
+    <select id="findById" resultType="cn.tarena.ht.pojo.Dept">
+        SELECT d.DEPT_ID, d.DEPT_NAME, d.PARENT_ID, p.DEPT_NAME AS PARENT_NAME, d.STATE
+        FROM SYS_DEPT d
+        LEFT JOIN SYS_DEPT p ON d.PARENT_ID = p.DEPT_ID
+        WHERE d.DEPT_ID = #{deptId}
+    </select>
+
+    <insert id="insert">
+        INSERT INTO SYS_DEPT (DEPT_ID, DEPT_NAME, PARENT_ID, STATE, CREATE_BY, CREATE_DEPT, CREATE_TIME)
+        VALUES (#{deptId}, #{deptName}, #{parentId}, #{state}, #{createBy}, #{createDept}, #{createTime})
+    </insert>
+
+    <update id="update">
+        UPDATE SYS_DEPT
+        SET DEPT_NAME = #{deptName},
+            PARENT_ID = #{parentId},
+            STATE = #{state},
+            UPDATE_BY = #{updateBy},
+            UPDATE_TIME = #{updateTime}
+        WHERE DEPT_ID = #{deptId}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM SYS_DEPT WHERE DEPT_ID = #{deptId}
+    </delete>
+
+    <update id="updateState">
+        UPDATE SYS_DEPT SET STATE = #{state} WHERE DEPT_ID = #{deptId}
+    </update>
+
+</mapper>

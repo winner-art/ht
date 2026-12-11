@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>国际物流汇通商贸</title>
+    <link rel="stylesheet" th:href="@{/staticfile/skin/default/css/login.css}" media="all"/>
+</head>
+
+<body>
+<form id="login_main" method="post" th:action="@{/login}">
+    <div id="png">
+        <div class="box">
+            <div class="inputstyle">
+                <div class="inputlable">用户名：
+                    <input type="text" value="admin" name="userName" id="userName" onFocus="this.select();" title="请您输入用户名"/>
+                    <div id="ts" style="z-index:1;"></div>
+                </div>
+
+                <div class="inputlable">密　码：
+                    <input type="password" value="123456" name="password" id="password"
+                           onfocus="this.select();"
+                           title="请您输入密码"/>
+                </div>
+            </div>
+            <div class="btnstyle">
+                <input class="loginImgOut" value="" type="submit"
+                       onmouseover="this.className='loginImgOver'"
+                       onmouseout="this.className='loginImgOut'"/>
+                <input class="resetImgOut" value="" type="button"
+                       onmouseover="this.className='resetImgOver'"
+                       onmouseout="this.className='resetImgOut'"/>
+            </div>
+            <div class="msgtip">
+                <span id="errorInfo"></span>
+            </div>
+        </div>
+    </div>
+</form>
+
+<script th:src="@{/staticfile/js/common.js}"></script>
+<script type="text/JavaScript">
+    document.getElementById('login_main').userName.focus();
+    document.getElementById('login_main').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var form = e.target;
+        fetch(form.action, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'},
+            body: new URLSearchParams(new FormData(form)).toString()
+        }).then(function (resp) {
+            return resp.json();
+        }).then(function (res) {
+            if (res.success) {
+                window.location.href = res.redirect || '/home';
+            } else {
+                document.getElementById('errorInfo').textContent = res.message || '登录失败';
+            }
+        }).catch(function () {
+            document.getElementById('errorInfo').textContent = '登录请求失败，请稍后重试';
+        });
+    });
+</script>
+
+</body>
+</html>

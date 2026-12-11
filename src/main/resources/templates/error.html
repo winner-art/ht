@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>系统错误</title>
+    <style>
+        body { font-family: "微软雅黑", Arial, sans-serif; }
+        .content { text-align: left; }
+        .detail { display: none; text-align: left; padding-bottom: 100px; }
+    </style>
+</head>
+
+<body>
+<div class="content">
+    <table>
+        <tr>
+            <td><img alt="system internal error" th:src="@{/staticfile/images/error.jpg}"/></td>
+            <td>
+                <br/>
+                <b>错误信息:</b>
+                <div style="color:blue;padding:15px;">
+                    <span th:text="${message ?: error ?: '系统内部错误'}"></span>
+                </div>
+                <button onclick="history.back();">返回</button>
+
+                <p>
+                    <a href="#" onclick="document.getElementById('detail_system_error_msg').style.display='block';">点击这里查看具体错误消息</a>,
+                    <br/>
+                    报告以下错误消息给系统管理员,可以更加快速的解决问题；
+                    <br/>联系电话：120
+                </p>
+            </td>
+        </tr>
+    </table>
+
+    <div id="detail_system_error_msg" class="detail">
+        <pre th:text="${trace}"></pre>
+    </div>
+</div>
+</body>
+</html>
